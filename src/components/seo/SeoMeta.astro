@@ -1,0 +1,55 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage = "/og-image.jpg",
+  ogType = "website",
+  noIndex = false,
+} = Astro.props;
+
+import { siteConfig, seoConfig } from "../../config/index";
+
+const fullTitle = title.includes(siteConfig.name)
+  ? title
+  : `${title}${seoConfig.titleSeparator}${siteConfig.name}`;
+
+const canonicalUrl = canonical || new URL(Astro.url.pathname, siteConfig.url).href;
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="generator" content={Astro.generator} />
+<meta name="description" content={description} />
+
+{noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+<link rel="canonical" href={canonicalUrl} />
+
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content={ogType} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:site_name" content={siteConfig.name} />
+<meta property="og:image" content={new URL(ogImage, siteConfig.url).href} />
+<meta property="og:locale" content={seoConfig.locale} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={new URL(ogImage, siteConfig.url).href} />
+{seoConfig.twitterHandle && <meta name="twitter:site" content={seoConfig.twitterHandle} />}
+
+<title>{fullTitle}</title>
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />

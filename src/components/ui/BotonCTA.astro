@@ -1,0 +1,34 @@
+---
+export interface Props {
+  href: string;
+  variant?: "primary" | "secondary" | "accent";
+  size?: "sm" | "md" | "lg";
+  class?: string;
+}
+
+const {
+  href,
+  variant = "primary",
+  size = "md",
+  class: className = "",
+} = Astro.props;
+
+const variants = {
+  primary: "bg-[var(--theme-primary)] text-white hover:bg-[var(--theme-primary-dark)]",
+  secondary: "border-2 border-[var(--theme-primary)] text-[var(--theme-primary)] hover:bg-[var(--theme-primary)] hover:text-white",
+  accent: "bg-[var(--theme-accent)] text-white hover:opacity-90",
+};
+
+const sizes = {
+  sm: "px-4 py-2 text-sm",
+  md: "px-6 py-3 text-base",
+  lg: "px-8 py-4 text-lg",
+};
+---
+
+<a
+  href={href}
+  class={`inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-200 ${variants[variant]} ${sizes[size]} ${className}`}
+>
+  <slot />
+</a>

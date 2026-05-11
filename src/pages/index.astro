@@ -1,0 +1,123 @@
+---
+import Layout from "../layouts/Layout.astro";
+import TarjetaServicio from "../components/ui/TarjetaServicio.astro";
+import TarjetaSocio from "../components/ui/TarjetaSocio.astro";
+import FormularioContacto from "../components/form/FormularioContacto.astro";
+import { services, partners, whyChooseUs, siteConfig } from "../config/index";
+---
+
+<Layout
+  title="Inicio"
+  description="D&F Contadores: Servicios profesionales de contabilidad y auditoría en Chile. Atención personalizada con los socios directo."
+>
+  <section class="relative bg-gradient-to-br from-[var(--theme-primary)] to-[var(--theme-primary-dark)] text-white section-padding overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-20 left-10 w-64 h-64 bg-white rounded-full blur-3xl"></div>
+      <div class="absolute bottom-20 right-10 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+    </div>
+    
+    <div class="container-page relative z-10">
+      <div class="max-w-3xl">
+        <span class="badge badge-secondary mb-4">Contabilidad y Auditoría en Chile</span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
+          Tu socio estratégico en contabilidad y auditoría
+        </h1>
+        <p class="text-lg md:text-xl text-white/90 mb-8 max-w-2xl">
+          En D&F Contadores trabajamos junto a empresas y personas para mantener sus finanzas en orden, cumplimiento y crecimiento.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="/contacto" class="px-8 py-4 bg-[var(--theme-accent)] text-white font-bold rounded-lg hover:opacity-90 transition-opacity text-center">
+            Solicitar cotización gratuita
+          </a>
+          <a href="/servicios" class="px-8 py-4 bg-white/10 backdrop-blur text-white font-semibold rounded-lg hover:bg-white/20 transition-colors text-center border border-white/30">
+            Conoce nuestros servicios
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding bg-[var(--theme-bg-alt)]">
+    <div class="container-page">
+      <div class="text-center mb-12">
+        <span class="badge badge-primary mb-4">Servicios</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-[var(--theme-text)] mb-4">
+          Soluciones contables para cada necesidad
+        </h2>
+        <p class="text-[var(--theme-text-muted)] text-lg max-w-2xl mx-auto">
+          Servicios pensados para darte orden, claridad y tranquilidad en tus finanzas.
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {services.map((service) => (
+          <TarjetaServicio
+            title={service.title}
+            description={service.shortDescription}
+            icon={service.icon}
+            href="/servicios"
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="container-page">
+      <div class="text-center mb-12">
+        <span class="badge badge-primary mb-4">Confianza</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-[var(--theme-text)] mb-4">
+          ¿Por qué elegir D&F Contadores?
+        </h2>
+        <p class="text-[var(--theme-text-muted)] text-lg max-w-2xl mx-auto">
+          No somos un estudio grande anónimo. Somos un equipo cercano que entiende tus desafíos.
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {whyChooseUs.map((item) => (
+          <div class="p-6 bg-white rounded-xl border border-[var(--theme-border)] text-center hover:shadow-lg transition-shadow">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-[var(--theme-primary)]/10 text-[var(--theme-primary)] flex items-center justify-center">
+              <span class="text-2xl">
+                {item.icon === "persona" && "👤"}
+                {item.icon === "comunicacion" && "💬"}
+                {item.icon === "precision" && "✅"}
+                {item.icon === "local" && "📍"}
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-[var(--theme-text)] mb-2">{item.title}</h3>
+            <p class="text-[var(--theme-text-muted)] text-sm">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding bg-[var(--theme-bg-alt)]">
+    <div class="container-page">
+      <div class="text-center mb-12">
+        <span class="badge badge-primary mb-4">El equipo</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-[var(--theme-text)] mb-4">
+          Conoce a los fundadores
+        </h2>
+        <p class="text-[var(--theme-text-muted)] text-lg max-w-2xl mx-auto">
+          Personas comprometidas con entregar trabajo de calidad y atención genuina.
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        {partners.map((partner) => (
+          <TarjetaSocio
+            name={partner.name}
+            role={partner.role}
+            description={partner.description}
+            image={partner.image}
+            specialties={partner.specialties}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FormularioContacto />
+</Layout>

@@ -1,0 +1,108 @@
+---
+import Layout from "../layouts/Layout.astro";
+import TarjetaSocio from "../components/ui/TarjetaSocio.astro";
+import FormularioContacto from "../components/form/FormularioContacto.astro";
+import { partners, siteConfig } from "../config/index";
+---
+
+<Layout
+  title="Nosotros"
+  description="Conoce al equipo de D&F Contadores: Sandra Fuentes y Matías Droguett. Contadores y auditores comprometidos con la excelencia."
+>
+  <section class="bg-gradient-to-br from-[var(--theme-primary)] to-[var(--theme-primary-dark)] text-white section-padding">
+    <div class="container-page">
+      <div class="max-w-3xl">
+        <nav class="text-sm mb-6">
+          <ol class="flex items-center gap-2 text-white/60">
+            <li><a href="/" class="hover:text-white">Inicio</a></li>
+            <li>/</li>
+            <li class="text-white">Nosotros</li>
+          </ol>
+        </nav>
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">Sobre D&F Contadores</h1>
+        <p class="text-lg text-white/90 max-w-2xl">
+          Somos un estudio contable y de auditoría fundado por Sandra Fuentes y Matías Droguett, con el objetivo de entregar servicios profesionales cercanos y de calidad.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="container-page">
+      <div class="max-w-4xl mx-auto">
+        <div class="prose prose-lg max-w-none mb-16">
+          <h2 class="text-2xl md:text-3xl font-bold text-[var(--theme-text)] mb-6">Nuestra historia</h2>
+          <p class="text-[var(--theme-text-muted)] mb-4">
+            D&F Contadores nació con una visión clara: ser el estudio contable que las empresas y personas realmente necesitan. No un servicio distante y genérico, sino un equipo que entiende los desafíos del día a día y responde con soluciones concretas.
+          </p>
+          <p class="text-[var(--theme-text-muted)] mb-4">
+            Trabajamos con empresas de todos los tamaños, desde emprendedores individuales hasta pyme y medianas empresas, siempre con la misma dedicación y atención.
+          </p>
+        </div>
+
+        <div class="text-center mb-12">
+          <h2 class="text-2xl md:text-3xl font-bold text-[var(--theme-text)] mb-4">Los fundadores</h2>
+          <p class="text-[var(--theme-text-muted)]">
+            Dos profesionales unidos por la misma filosofía de trabajo: precisión, compromiso y atención real.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {partners.map((partner) => (
+            <TarjetaSocio
+              name={partner.name}
+              role={partner.role}
+              description={partner.description}
+              image={partner.image}
+              specialties={partner.specialties}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding bg-[var(--theme-bg-alt)]">
+    <div class="container-page">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-bold text-[var(--theme-text)] mb-8 text-center">Nuestros valores</h2>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="p-6 bg-white rounded-xl border border-[var(--theme-border)]">
+            <div class="w-10 h-10 mb-4 rounded-lg bg-[var(--theme-primary)]/10 text-[var(--theme-primary)] flex items-center justify-center">
+              <span class="text-2xl">🎯</span>
+            </div>
+            <h3 class="text-lg font-bold text-[var(--theme-text)] mb-2">Precisión</h3>
+            <p class="text-[var(--theme-text-muted)] text-sm">Cada número importa. Entregamos trabajo prolijo, sin errores y dentro de los plazos acordados.</p>
+          </div>
+
+          <div class="p-6 bg-white rounded-xl border border-[var(--theme-border)]">
+            <div class="w-10 h-10 mb-4 rounded-lg bg-[var(--theme-primary)]/10 text-[var(--theme-primary)] flex items-center justify-center">
+              <span class="text-2xl">🤝</span>
+            </div>
+            <h3 class="text-lg font-bold text-[var(--theme-text)] mb-2">Compromiso</h3>
+            <p class="text-[var(--theme-text-muted)] text-sm">Nos involucramos con cada cliente. Sus objetivos son nuestros objetivos.</p>
+          </div>
+
+          <div class="p-6 bg-white rounded-xl border border-[var(--theme-border)]">
+            <div class="w-10 h-10 mb-4 rounded-lg bg-[var(--theme-primary)]/10 text-[var(--theme-primary)] flex items-center justify-center">
+              <span class="text-2xl">💡</span>
+            </div>
+            <h3 class="text-lg font-bold text-[var(--theme-text)] mb-2">Transparencia</h3>
+            <p class="text-[var(--theme-text-muted)] text-sm">Sin sorpresas. Comunicamos con claridad el estado de tu situación contable y tributaria.</p>
+          </div>
+
+          <div class="p-6 bg-white rounded-xl border border-[var(--theme-border)]">
+            <div class="w-10 h-10 mb-4 rounded-lg bg-[var(--theme-primary)]/10 text-[var(--theme-primary)] flex items-center justify-center">
+              <span class="text-2xl">📱</span>
+            </div>
+            <h3 class="text-lg font-bold text-[var(--theme-text)] mb-2">Accesibilidad</h3>
+            <p class="text-[var(--theme-text-muted)] text-sm">Hablamos tu idioma. Sin jerga técnica, sin rodeos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FormularioContacto />
+</Layout>

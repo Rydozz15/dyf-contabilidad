@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: var(--theme-primary);
+  --color-primary-dark: var(--theme-primary-dark);
+  --color-secondary: var(--theme-secondary);
+  --color-accent: var(--theme-accent);
+  --color-bg: var(--theme-bg);
+  --color-bg-alt: var(--theme-bg-alt);
+  --color-surface: var(--theme-surface);
+  --color-text: var(--theme-text);
+  --color-text-muted: var(--theme-text-muted);
+  --color-border: var(--theme-border);
+}
+
+:root {
+  --theme-primary: #2D5A8E;
+  --theme-primary-dark: #1E3F62;
+  --theme-secondary: #4A90D9;
+  --theme-accent: #E67E22;
+  --theme-bg: #FFFFFF;
+  --theme-bg-alt: #F8FAFC;
+  --theme-surface: #F1F5F9;
+  --theme-text: #1A1A1A;
+  --theme-text-muted: #64748B;
+  --theme-border: #E2E8F0;
+
+  --font-heading: "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --theme-bg: #0F172A;
+    --theme-bg-alt: #1E293B;
+    --theme-surface: #334155;
+    --theme-text: #F8FAFC;
+    --theme-text-muted: #94A3B8;
+    --theme-border: #334155;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--theme-text);
+  background-color: var(--theme-bg);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  transition: color 0.2s ease;
+}
+
+.section-padding {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+.container-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 768px) {
+  .container-page {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.badge-primary {
+  background-color: var(--theme-primary);
+  color: white;
+}
+
+.badge-secondary {
+  background-color: var(--theme-secondary);
+  color: white;
+}
+
+.badge-accent {
+  background-color: var(--theme-accent);
+  color: white;
+}

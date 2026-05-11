@@ -1,0 +1,41 @@
+---
+import { siteConfig } from "../../config/index";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": siteConfig.url,
+  name: siteConfig.name,
+  url: siteConfig.url,
+  description: siteConfig.description,
+  email: siteConfig.email,
+  telephone: siteConfig.phone,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: siteConfig.address.street,
+    addressLocality: siteConfig.address.city,
+    addressRegion: siteConfig.address.region,
+    addressCountry: siteConfig.address.country,
+    postalCode: siteConfig.address.postalCode,
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: -33.4489,
+    longitude: -70.6693,
+  },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "09:00",
+    closes: "18:00",
+  },
+  areaServed: {
+    "@type": "Country",
+    name: "Chile",
+  },
+  priceRange: "$$",
+  image: new URL("/og-image.jpg", siteConfig.url).href,
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
